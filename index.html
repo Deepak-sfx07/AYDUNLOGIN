@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>AYDUN | Welcome</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <h2 class="logo">AYDUN</h2>
+    <div class="nav-right">
+      <div class="login-dropdown">
+        <button class="login-btn" type="button" aria-haspopup="true">Account <span>›</span></button>
+        <div class="dropdown-menu">
+          <button type="button" data-show="loginSection">Sign In</button>
+          <button type="button" data-show="registerSection">Create Account</button>
+          <button type="button" data-show="forgotSection">Forgot Password?</button>
+        </div>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-card active" id="loginSection">
+      <h1>Welcome Back!</h1>
+      <p class="subtitle">Sign in to continue to AYDUN.</p>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="Enter your email" required>
+          <small class="error" id="loginEmailError"></small>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-box">
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" class="show-password" data-target="loginPassword">Show</button>
+          </div>
+          <small class="error" id="loginPasswordError"></small>
+        </div>
+        <div class="form-options">
+          <span class="session-note">Session lasts until you close or refresh this page.</span>
+          <button type="button" class="text-btn" data-show="forgotSection">Forgot password?</button>
+        </div>
+        <button type="submit" class="main-btn" id="loginSubmit">Sign In</button>
+      </form>
+      <p class="switch-text">Don't have an account?
+        <button class="text-btn" data-show="registerSection" type="button">Create Account</button>
+      </p>
+    </section>
+
+    <section class="auth-card" id="registerSection">
+      <h1>Create Account</h1>
+      <p class="subtitle">Join AYDUN today.</p>
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" autocomplete="name" placeholder="Enter your full name" required>
+          <small class="error" id="nameError"></small>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <div class="field-hint-wrap">
+            <input type="email" id="registerEmail" autocomplete="email" placeholder="Enter your email" required>
+            <div class="field-tooltip">Please enter an email address you can access.</div>
+          </div>
+          <small class="error" id="registerEmailError"></small>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="password-box field-hint-wrap">
+            <input type="password" id="registerPassword" autocomplete="new-password" placeholder="Create a password" required>
+            <button type="button" class="show-password" data-target="registerPassword">Show</button>
+            <div class="field-tooltip password-tooltip">
+              <strong>Password must contain:</strong>
+              <span>✓ Minimum 8 characters</span>
+              <span>✓ One lowercase letter (a-z)</span>
+              <span>✓ One uppercase letter (A-Z)</span>
+              <span>✓ One number (0-9)</span>
+              <span>✓ One special character</span>
+            </div>
+          </div>
+          <small class="error" id="registerPasswordError"></small>
+          <div class="strength-bar"><div id="strengthFill"></div></div>
+          <small id="strengthText">Password strength</small>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-box">
+            <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Confirm your password" required>
+            <button type="button" class="show-password" data-target="confirmPassword">Show</button>
+          </div>
+          <small class="error" id="confirmPasswordError"></small>
+        </div>
+        <div class="terms-row">
+          <label><input type="checkbox" id="terms"> I agree to the Terms and Conditions.</label>
+          <small class="error" id="termsError"></small>
+        </div>
+        <button type="submit" class="main-btn" id="registerSubmit">Create Account</button>
+      </form>
+      <p class="switch-text">Already have an account?
+        <button class="text-btn" data-show="loginSection" type="button">Sign In</button>
+      </p>
+    </section>
+
+    <section class="auth-card" id="forgotSection">
+      <h1>Forgot Password?</h1>
+      <p class="subtitle">Enter your registered email address. We'll send you a password-reset link.</p>
+      <form id="forgotForm" novalidate>
+        <div class="form-group">
+          <label for="forgotEmail">Email Address</label>
+          <input type="email" id="forgotEmail" autocomplete="email" placeholder="Enter your email" required>
+          <small class="error" id="forgotEmailError"></small>
+        </div>
+        <button type="submit" class="main-btn" id="forgotSubmit">Send Reset Link</button>
+      </form>
+      <p class="switch-text"><button class="text-btn" data-show="loginSection" type="button">Back to Login</button></p>
+    </section>
+
+    <section class="auth-card" id="updatePasswordSection">
+      <h1>Choose a New Password</h1>
+      <p class="subtitle">Enter and confirm your new password.</p>
+      <form id="updatePasswordForm" novalidate>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" autocomplete="new-password" placeholder="Enter new password" required>
+          <small class="error" id="newPasswordError"></small>
+        </div>
+        <div class="form-group">
+          <label for="newPasswordConfirm">Confirm New Password</label>
+          <input type="password" id="newPasswordConfirm" autocomplete="new-password" placeholder="Confirm new password" required>
+          <small class="error" id="newPasswordConfirmError"></small>
+        </div>
+        <button type="submit" class="main-btn" id="updatePasswordSubmit">Update Password</button>
+      </form>
+    </section>
+
+    <section class="welcome-card" id="welcomeSection">
+      <div class="welcome-icon">🎉</div>
+      <h1>Welcome, <span id="welcomeName">Friend</span>!</h1>
+      <p class="subtitle">We're happy to have you at AYDUN.</p>
+      <div class="motivation-box">
+        <h3>✨ Daily Motivation</h3>
+        <p id="motivationText">Believe in yourself. Great things take time.</p>
+      </div>
+      <button type="button" class="main-btn" id="newMotivation">New Motivation</button>
+      <button type="button" class="logout-btn" id="logoutButton">Logout</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

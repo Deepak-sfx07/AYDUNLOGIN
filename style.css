@@ -1,0 +1,58 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--background:#0b1020;--card:#151d32;--text:#fff;--muted:#a6b0c3;--input:#0e172a;--border:#303c55;--primary:#7950e8;--primary-hover:#663bd4;--danger:#ff6b81;--success:#35d39a}
+body{font-family:Arial,sans-serif;background:var(--background);color:var(--text);min-height:100vh;transition:background .2s,color .2s}
+body.light-theme{--background:#eef1f8;--card:#fff;--text:#182033;--muted:#657087;--input:#f5f6fa;--border:#d9deea;--primary:#7047dc;--primary-hover:#5934bd}
+.navbar{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.nav-right{display:flex;align-items:center;gap:15px}
+.theme-btn,.login-btn{border:1px solid var(--border);padding:10px 14px;border-radius:9px;cursor:pointer;font-size:15px}
+.theme-btn{background:var(--card);color:var(--text)}
+.login-dropdown{position:relative}
+.login-btn{background:var(--primary);color:white;border:0;padding:11px 20px}
+.login-btn span{display:inline-block;margin-left:5px;transition:transform .3s}
+.dropdown-menu{position:absolute;top:calc(100% + 10px);right:0;width:190px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 30px #0004;z-index:10;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.96);transition:.25s}
+.login-dropdown:hover .dropdown-menu,.login-dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.login-dropdown:hover .login-btn span,.login-dropdown:focus-within .login-btn span{transform:rotate(90deg)}
+.dropdown-menu button{width:100%;display:block;padding:12px;text-align:left;background:transparent;border:0;border-radius:6px;color:var(--text);font-size:13px;cursor:pointer;transition:.2s}
+.dropdown-menu button:hover{background:var(--primary);color:white;padding-left:18px}
+.container{width:100%;min-height:calc(100vh - 75px);display:flex;justify-content:center;align-items:center;padding:35px 15px}
+.auth-card,.welcome-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:35px;box-shadow:0 15px 40px #0003}
+.auth-card{display:none}.auth-card.active{display:block}
+.welcome-card{display:none;text-align:center}
+.auth-card h1,.welcome-card h1{font-size:28px;margin-bottom:10px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:27px}
+.form-group{margin-bottom:20px;transition:transform .2s}
+.form-group>label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
+.form-group input{width:100%;height:46px;padding:0 13px;background:var(--input);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #7950e826}
+.form-group input::placeholder{color:var(--muted)}
+.password-box{position:relative}.password-box input{padding-right:60px}
+.show-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a78bfa;cursor:pointer;font-size:12px}
+.error{display:block;color:var(--danger);font-size:11px;margin-top:6px;min-height:0}
+.form-options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0}
+.session-note{font-size:11px;color:var(--muted)}
+.text-btn{background:transparent;border:0;color:#a78bfa;cursor:pointer;font-size:12px}
+.text-btn:hover{text-decoration:underline}
+.main-btn{width:100%;min-height:47px;background:var(--primary);color:white;border:0;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.main-btn:hover{background:var(--primary-hover);transform:translateY(-2px);box-shadow:0 7px 18px #7950e84d}
+.main-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.switch-text{text-align:center;margin-top:25px;color:var(--muted);font-size:12px}
+.terms-row{margin:18px 0;font-size:12px;color:var(--muted)}.terms-row input{margin-right:6px}
+.strength-bar{width:100%;height:5px;background:var(--border);margin-top:10px;border-radius:10px;overflow:hidden}
+#strengthFill{width:0;height:100%;background:var(--danger);transition:width .2s}
+#strengthText{display:block;margin-top:6px;color:var(--muted);font-size:10px}
+.welcome-icon{font-size:55px;margin-bottom:20px}.welcome-card h1{font-size:30px}
+#welcomeName{color:#a78bfa;overflow-wrap:anywhere}
+.motivation-box{margin:25px 0;padding:22px;background:var(--input);border:1px solid var(--border);border-radius:12px}
+.motivation-box h3{font-size:16px;margin-bottom:15px;color:#a78bfa}
+.motivation-box p{color:var(--muted);line-height:1.7;font-size:14px}
+.logout-btn{width:100%;height:44px;margin-top:12px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.logout-btn:hover{border-color:var(--danger);color:var(--danger)}
+.toast{position:fixed;bottom:25px;right:25px;max-width:calc(100% - 30px);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:15px 20px;font-size:13px;display:none;z-index:100}
+.toast.show{display:block}.toast.error{border-left:4px solid var(--danger)}.toast.success{border-left:4px solid var(--success)}
+.field-hint-wrap{position:relative}
+.field-tooltip{position:absolute;left:0;bottom:calc(100% + 12px);width:240px;padding:13px;background:var(--card);color:var(--text);border:1px solid var(--primary);border-radius:10px;box-shadow:0 8px 25px #0004;font-size:12px;line-height:1.6;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:.25s;z-index:20}
+.field-hint-wrap:hover .field-tooltip,.field-hint-wrap:focus-within .field-tooltip{opacity:1;visibility:visible;transform:translateY(0)}
+.password-tooltip{width:250px}.password-tooltip strong{display:block;color:#a78bfa;margin-bottom:7px}.password-tooltip span{display:block;color:var(--muted);margin:3px 0}
+.field-tooltip:after{content:"";position:absolute;top:100%;left:20px;border:7px solid transparent;border-top-color:var(--primary)}
+@media(max-width:500px){.navbar{padding:0 20px}.nav-right{gap:8px}.login-btn{padding:10px 13px}.container{padding:25px 14px}.auth-card,.welcome-card{padding:25px 19px}.auth-card h1,.welcome-card h1{font-size:25px}.form-options{flex-wrap:wrap}.field-tooltip{width:220px}}
