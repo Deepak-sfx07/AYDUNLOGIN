@@ -16,7 +16,7 @@ if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
 }
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
-    persistSession: false,
+    persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true
   }
@@ -160,10 +160,24 @@ $("#registerForm").addEventListener("submit", async event => {
       password,
       options: {
         data: { full_name: name },
-        emailRedirectTo: window.location.origin + window.location.pathname
+        emailRedirectTo: window.location.origin + window.location.pathname + "?verified=1"
       }
     });
     if (error) throw error;
+
+    // Check whether this email already has an account
+    if (
+      data.user &&
+      Array.isArray(data.user.identities) &&
+      data.user.identities.length === 0
+    ) {
+      showSection("loginSection");
+      showToast(
+        "This email is already registered. Please log in instead.",
+        "error"
+      );
+      return;
+    }
 
     $("#registerForm").reset();
     $("#strengthFill").style.width = "0%";
@@ -283,7 +297,7 @@ async function loadProfileAndWelcome(user) {
   showSection("welcomeSection");
 }
 
-// Auth state: session is in memory only because persistSession=false.
+//Auth state: Supabase persists the session across browser refreshes.
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     showSection("updatePasswordSection");
@@ -334,4 +348,49 @@ $("#themeToggle").addEventListener("click", () => {
 });
 
 // Initial screen. A memory-only session will not survive a page refresh.
-showSection("loginSection");
+
+// Restore the saved Supabase session when the page loads.
+// Restore session and handle email confirmation
+async function initializeAuth() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    const emailVerified =
+      new URLSearchParams(window.location.search).get("verified") === "1";
+
+    if (emailVerified) {
+      if (data.session) {
+        await supabaseClient.auth.signOut();
+      }
+
+      showSection("loginSection");
+      showToast(
+        "Email confirmed successfully! You can now log in.",
+        "success"
+      );
+
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+
+      return;
+    }
+
+    if (data.session?.user) {
+      await loadProfileAndWelcome(data.session.user);
+    } else {
+      showSection("loginSection");
+    }
+  } catch (error) {
+    console.error("Session restoration failed:", error);
+    showSection("loginSection");
+  } finally {
+    document.body.classList.remove("auth-checking");
+  }
+}
+
+initializeAuth();

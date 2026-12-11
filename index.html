@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+
+<body class="auth-checking">
+  <div id="authLoading">
+    <div class="loading-content">
+      <h1>AYDUN</h1>
+      <div class="loading-spinner"></div>
+      <p>Checking your account...</p>
+    </div>
+  </div>
+
   <header class="navbar">
     <h2 class="logo">AYDUN</h2>
     <div class="nav-right">
@@ -38,7 +48,8 @@
         <div class="form-group">
           <label for="loginPassword">Password</label>
           <div class="password-box">
-            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required>
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password"
+              required>
             <button type="button" class="show-password" data-target="loginPassword">Show</button>
           </div>
           <small class="error" id="loginPasswordError"></small>
@@ -74,7 +85,8 @@
         <div class="form-group">
           <label for="registerPassword">Password</label>
           <div class="password-box field-hint-wrap">
-            <input type="password" id="registerPassword" autocomplete="new-password" placeholder="Create a password" required>
+            <input type="password" id="registerPassword" autocomplete="new-password" placeholder="Create a password"
+              required>
             <button type="button" class="show-password" data-target="registerPassword">Show</button>
             <div class="field-tooltip password-tooltip">
               <strong>Password must contain:</strong>
@@ -86,13 +98,16 @@
             </div>
           </div>
           <small class="error" id="registerPasswordError"></small>
-          <div class="strength-bar"><div id="strengthFill"></div></div>
+          <div class="strength-bar">
+            <div id="strengthFill"></div>
+          </div>
           <small id="strengthText">Password strength</small>
         </div>
         <div class="form-group">
           <label for="confirmPassword">Confirm Password</label>
           <div class="password-box">
-            <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Confirm your password" required>
+            <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Confirm your password"
+              required>
             <button type="button" class="show-password" data-target="confirmPassword">Show</button>
           </div>
           <small class="error" id="confirmPasswordError"></small>
@@ -133,7 +148,8 @@
         </div>
         <div class="form-group">
           <label for="newPasswordConfirm">Confirm New Password</label>
-          <input type="password" id="newPasswordConfirm" autocomplete="new-password" placeholder="Confirm new password" required>
+          <input type="password" id="newPasswordConfirm" autocomplete="new-password" placeholder="Confirm new password"
+            required>
           <small class="error" id="newPasswordConfirmError"></small>
         </div>
         <button type="submit" class="main-btn" id="updatePasswordSubmit">Update Password</button>
@@ -154,4 +170,5 @@
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
+
 </html>
